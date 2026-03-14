@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#f8a4b8">
+  <title>設定 - 今月稼いだ額</title>
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+
+  <div class="settings-page">
+    <h1>設定</h1>
+
+    <!-- 給与設定 -->
+    <div class="setting-group">
+      <h2>給与設定</h2>
+      <div class="setting-item">
+        <label>月の手取り額（円）</label>
+        <input type="number" id="monthly-salary" value="240000">
+      </div>
+      <div class="setting-item">
+        <label>1日あたりの金額（円）※自動計算</label>
+        <input type="number" id="daily-rate" value="12000">
+      </div>
+      <div class="setting-item">
+        <label>月の勤務日数</label>
+        <input type="number" id="working-days" value="20">
+      </div>
+    </div>
+
+    <!-- キャラクター管理 -->
+    <div class="setting-group">
+      <h2>キャラクター管理</h2>
+      <div class="character-list" id="character-list"></div>
+    </div>
+
+    <!-- 保存・操作 -->
+    <button class="btn-save" id="btn-save">保存する</button>
+    <button class="btn-save" id="btn-reset" style="background: linear-gradient(135deg, #e0e0e0, #bdbdbd); margin-bottom: 8px;">出勤記録をリセット</button>
+    <a href="./index.html" class="btn-back">← もどる</a>
+  </div>
+
+  <!-- キャラクター追加モーダル -->
+  <div class="modal-overlay" id="modal-overlay">
+    <div class="modal">
+      <h3>キャラクターを追加</h3>
+
+      <div class="setting-item">
+        <label>キャラクター画像</label>
+        <img class="image-preview" id="image-preview" src="" alt="">
+        <input type="file" accept="image/*" id="char-image-input" style="margin-top: 8px; font-size: 13px;">
+      </div>
+
+      <div class="setting-item">
+        <label>キャラクター名</label>
+        <input type="text" id="char-name" placeholder="例：ちいかわ">
+      </div>
+
+      <div class="setting-item">
+        <label>出勤時のセリフ（1行1メッセージ）</label>
+        <textarea id="char-messages-clockin" placeholder="えらいっ！きょうもがんばるんだね&#10;おはよ〜！いってらっしゃい"></textarea>
+      </div>
+
+      <div class="setting-item">
+        <label>たくさん働いた時のセリフ（1行1メッセージ）</label>
+        <textarea id="char-messages-milestone" placeholder="{amount}円かせいだよ！すごいっ&#10;{days}日もはたらいたの！えらすぎ"></textarea>
+        <div style="font-size: 11px; color: #b08a76; margin-top: 4px;">
+          {amount}=合計金額、{days}=出勤日数 で置換されます
+        </div>
+      </div>
+
+      <div class="setting-item">
+        <label>おやすみの日のセリフ（1行1メッセージ）</label>
+        <textarea id="char-messages-idle" placeholder="きょうはおやすみ？ゆっくりしてね&#10;むりしないでね〜"></textarea>
+      </div>
+
+      <button class="btn-save" id="btn-add-char">追加する</button>
+      <button class="btn-cancel" id="btn-cancel-modal">キャンセル</button>
+    </div>
+  </div>
+
+  <script src="./js/settings.js"></script>
+</body>
+</html>

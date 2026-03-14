@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="theme-color" content="#f8a4b8">
+  <title>今月稼いだ額</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="apple-touch-icon" href="./images/icon-192.png">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+
+  <!-- ヘッダー -->
+  <div class="header">
+    <h1>今月稼いだ額</h1>
+    <div class="month-label" id="month-label"></div>
+  </div>
+
+  <!-- 金額表示 -->
+  <div class="amount-container">
+    <div class="amount-label">今月の合計</div>
+    <div class="amount" id="total-amount">0<span class="yen">円</span></div>
+    <div class="amount-sub" id="amount-sub">0日出勤</div>
+  </div>
+
+  <!-- 出勤ボタン -->
+  <button class="clock-in-btn" id="clock-in-btn">
+    <span class="icon">☀</span>
+    <span class="label">出勤する</span>
+  </button>
+
+  <!-- キャラクター演出 -->
+  <div class="character-area" id="character-area"></div>
+
+  <!-- カレンダー -->
+  <div class="calendar-section">
+    <h2>出勤カレンダー</h2>
+    <div class="calendar-grid" id="calendar-grid"></div>
+  </div>
+
+  <!-- 設定リンク -->
+  <a href="./settings.html" class="settings-link">⚙ 設定</a>
+
+  <script src="./js/app.js"></script>
+</body>
+</html>
